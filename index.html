@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kawisorn Kamtue</title>
+<meta name="description" content="Kawisorn Kamtue: learning optimal control, estimation, and transport from the necessary conditions of the calculus of variations.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+
+<header class="intro">
+  <h1>Kawisorn Kamtue</h1>
+  <p class="role">Ph.D., Electrical &amp; Computer Engineering, Carnegie Mellon University</p>
+  <p>
+    I build neural networks that solve optimal control, estimation, and
+    transport problems <em>without labeled data</em>, by training them to
+    satisfy the necessary conditions of optimality from the calculus of
+    variations rather than to minimize an objective. My doctoral work,
+    advised by Prof. Jos&eacute; M.F. Moura and Prof. Orathai Sangpetch,
+    recovers the Kalman filter, the linear quadratic regulator, bang&ndash;bang
+    minimum-time control, Wasserstein geodesics on graphs, and saddle-point
+    strategies of pursuit&ndash;evasion games from first principles.
+  </p>
+  <nav class="links">
+    <!-- Replace each href with your own link, or delete the line. -->
+    <a href="mailto:YOUR_EMAIL">Email</a>
+    <a href="cv.pdf">CV</a>
+    <a href="https://scholar.google.com/">Google Scholar</a>
+    <a href="https://github.com/YOUR_USERNAME">GitHub</a>
+    <a href="https://www.linkedin.com/">LinkedIn</a>
+  </nav>
+</header>
+
+<section>
+  <h2>Research</h2>
+  <p>
+    Many classical results in estimation and control were derived by
+    reasoning about optimality, not from data. My work asks whether neural
+    networks can recover them the same way. This matters most when the
+    solution has unknown support&mdash;free terminal times, target manifolds,
+    state and control bounds&mdash;where shooting methods, physics-informed
+    penalties, and reinforcement learning struggle.
+  </p>
+  <div class="cards">
+    <article>
+      <h3>CalVNet</h3>
+      <p>
+        Learns the control law as the pointwise minimizer of the Hamiltonian,
+        then solves the state&ndash;costate equations together with the
+        transversality conditions. No rollouts, numerical integration, or
+        ground-truth trajectories.
+      </p>
+    </article>
+    <article>
+      <h3>OC<sup>2</sup>Net</h3>
+      <p>
+        Turns open-loop extremals into closed-loop feedback by training a
+        value network on the Hamilton&ndash;Jacobi&ndash;Bellman equation, tied
+        to the learned costate. Its losses vanish exactly on Pontryagin
+        extremals, unlike penalty losses.
+      </p>
+    </article>
+    <article>
+      <h3>Amortized variational solvers</h3>
+      <p>
+        Current direction: one network for a whole family of problems,
+        trained on optimality conditions, refined at test time, and certified
+        by the optimality residual&mdash;starting with nonlinear filters
+        where classical filters are suboptimal.
+      </p>
+    </article>
+  </div>
+</section>
+
+<section>
+  <h2>Selected results</h2>
+
+  <figure>
+    <img src="images/trace_comparison.png" width="1111" height="733" loading="lazy"
+         alt="Trace of the error covariance over time: CalVNet follows the Riccati solution past the training horizon, while the neural ODE and PINN baselines drift.">
+    <figcaption>
+      <strong>Kalman filtering without data.</strong> Trained on a short
+      horizon, CalVNet's learned gain follows the Riccati solution well past
+      it; it matches the optimal discrete Kalman filter with zero training
+      trajectories and scales to 64-dimensional states.
+    </figcaption>
+  </figure>
+
+  <figure>
+    <img src="images/bangbang_comparison.png" width="2026" height="788" loading="lazy"
+         alt="Minimum-time control of a double integrator: OC2Net reproduces the bang-bang control with a switch at t = 1, while fixed-horizon baselines do not reach the origin.">
+    <figcaption>
+      <strong>Minimum-time control.</strong> OC<sup>2</sup>Net recovers the
+      bang&ndash;bang control, its switching time, and the free terminal time
+      to within 1.5%, where neural ODE, PINN, and iLQR baselines on a fixed
+      horizon do not reach the target.
+    </figcaption>
+  </figure>
+
+  <figure>
+    <img src="images/fb_final_feedback.png" width="1800" height="540" loading="lazy"
+         alt="Learned value function and closed-loop trajectories from five initial states, all reaching the origin.">
+    <figcaption>
+      <strong>From open loop to feedback.</strong> The learned value function
+      matches the time to go along every extremal, and the resulting feedback
+      reaches the target from every tested state within 4% of the minimum time.
+    </figcaption>
+  </figure>
+
+  <figure>
+    <img src="images/fig_trajectories.png" width="2148" height="705" loading="lazy"
+         alt="Lady in the Lake pursuit-evasion game: OC2Net matches the analytic saddle point, while TD3 and DDPG lose payoff.">
+    <figcaption>
+      <strong>Differential games.</strong> In the Lady in the Lake
+      pursuit&ndash;evasion game, the learned evader is as good as the
+      analytic strategy, while TD3 and DDPG agents lose up to several radians
+      of payoff.
+    </figcaption>
+  </figure>
+
+  <figure class="narrow">
+    <img src="images/geodesics.jpg" width="1518" height="1128" loading="lazy"
+         alt="Geodesics computed by CalVNet on curved surfaces.">
+    <figcaption>
+      <strong>Geodesics and optimal transport.</strong> CalVNet computes
+      shortest paths on curved surfaces and Wasserstein geodesics on graphs
+      under the discrete optimal transport metric.
+    </figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Thesis</h2>
+  <p class="pub">
+    <strong>Unsupervised Learning in Functional Optimization: In Kalman
+    Filtering, Optimal Control, Differential Games.</strong><br>
+    Ph.D. thesis, Carnegie Mellon University, 2026.<br>
+    Committee: Jos&eacute; M.F. Moura, Orathai Sangpetch, Soummya Kar,
+    Yorie Nakahira, Brandon Amos.
+  </p>
+  <!-- Add papers here, one <p class="pub"> each:
+  <p class="pub"><strong>Title.</strong><br>Authors. <em>Venue</em>, Year.
+    <a href="...">[paper]</a> <a href="...">[code]</a></p>
+  -->
+</section>
+
+</main>
+<footer>
+  <p>&copy; 2026 Kawisorn Kamtue</p>
+</footer>
+</body>
+</html>

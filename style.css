@@ -1,0 +1,69 @@
+:root {
+  --ink: #1f2328;
+  --muted: #5b6470;
+  --accent: #a6192e;          /* CMU red */
+  --rule: #e4e6ea;
+  --card: #f7f7f8;
+  --bg: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #e6e8eb;
+    --muted: #a3abb5;
+    --accent: #ef6f7f;
+    --rule: #2c3138;
+    --card: #1a1e23;
+    --bg: #111418;
+  }
+  img { background: #fff; border-radius: 4px; }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        "Helvetica Neue", Arial, sans-serif;
+}
+main, footer { max-width: 820px; margin: 0 auto; padding: 0 20px; }
+main { padding-top: 56px; }
+
+h1 { font-size: 2.2rem; line-height: 1.2; margin: 0 0 4px; letter-spacing: -0.01em; }
+h2 {
+  font-size: 1.3rem; margin: 48px 0 16px; padding-bottom: 6px;
+  border-bottom: 1px solid var(--rule);
+}
+h3 { font-size: 1.05rem; margin: 0 0 6px; color: var(--accent); }
+p { margin: 0 0 14px; }
+a { color: var(--accent); text-decoration: none; }
+a:hover, a:focus-visible { text-decoration: underline; }
+
+.role { color: var(--muted); margin-bottom: 18px; }
+.links { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 18px; }
+.links a { font-weight: 600; }
+
+.cards {
+  display: grid; gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  margin-top: 18px;
+}
+.cards article {
+  background: var(--card); border-radius: 8px; padding: 16px 18px;
+  font-size: 0.95rem;
+}
+.cards p { margin: 0; }
+
+figure { margin: 0 0 32px; }
+figure img { width: 100%; height: auto; display: block; }
+figure.narrow img { max-width: 520px; margin: 0 auto; }
+figcaption { color: var(--muted); font-size: 0.93rem; margin-top: 8px; }
+figcaption strong { color: var(--ink); }
+
+.pub { margin-bottom: 18px; }
+
+footer {
+  margin-top: 56px; padding-top: 16px; padding-bottom: 40px;
+  border-top: 1px solid var(--rule); color: var(--muted); font-size: 0.85rem;
+}
